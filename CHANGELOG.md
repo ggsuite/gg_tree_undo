@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-12-23
 
 ### Added
 
@@ -9,6 +9,3 @@
 ### Changed
 
 - Record the changes of a tree and take them back
-
-Add UndoStep: records, takes back, repeats and joins changes
-Add UndoHistory: undo and redo of one place
