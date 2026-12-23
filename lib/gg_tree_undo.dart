@@ -8,4 +8,5 @@
 /// back, make them again, and keep one history per place.
 library;
 
-export 'src/gg_tree_undo.dart';
+export 'src/undo_history.dart';
+export 'src/undo_step.dart';
