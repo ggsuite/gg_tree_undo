@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2026-12-25
 
 ### Changed
 
 - Put a list back with the type decoding gives, `List<dynamic>`, so that it can
-  be written again after undo and redo
+be written again after undo and redo
 
 ## 1.0.0 - 2026-12-23
 
