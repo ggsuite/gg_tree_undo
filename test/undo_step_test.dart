@@ -4,6 +4,8 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
+import 'dart:convert';
+
 import 'package:gg_json/gg_json.dart';
 import 'package:gg_tree/gg_tree.dart';
 import 'package:gg_tree_undo/gg_tree_undo.dart';
@@ -70,6 +72,93 @@ void main() {
     expect(tree.toJson(), before);
     step.redo();
     expect(tree.toJson(), after);
+  });
+
+  group('a list that comes back', () {
+    // Writes again after undo and after redo, the way an app goes on
+    void check(Object before, Object after, String path) {
+      final tree = Tree<Json>(key: 'root', data: {'v': before});
+      final old = jsonEncode(before);
+      final step = UndoStep.record(tree, () => tree.set<Object>(path, after));
+      final changed = jsonEncode(tree.data['v']);
+      final next = tree.get<Object>(path);
+
+      void write() => tree.set<Object>(path, next);
+
+      step.undo();
+      expect(jsonEncode(tree.data['v']), old);
+      expect(tree.get<Object>(path).runtimeType, List<dynamic>);
+      write();
+
+      step.redo();
+      expect(jsonEncode(tree.data['v']), changed);
+      expect(tree.get<Object>(path).runtimeType, List<dynamic>);
+      write();
+    }
+
+    test('can be written again when it was a literal', () {
+      check([1, 2], [3], './#v');
+    });
+
+    test('can be written again when it was decoded', () {
+      check(jsonDecode('[1, 2]') as Object, [3], './#v');
+      check([1, 2], jsonDecode('[3]') as Object, './#v');
+    });
+
+    test('can be written again within a map', () {
+      check(
+        <String, dynamic>{
+          'list': [1, 2],
+        },
+        [3],
+        './#v/list',
+      );
+    });
+
+    test('can be written again when it holds maps', () {
+      check(
+        [
+          {'x': 1},
+        ],
+        [
+          {'x': 2},
+          {'x': 3},
+        ],
+        './#v',
+      );
+    });
+
+    test('is a copy, with the maps and lists in it', () {
+      final inner = {
+        'x': [1],
+      };
+      final step = UndoStep.record(
+        tree,
+        () => a.set<Object>('./#list', [inner], extend: true),
+      );
+      inner['x']!.add(2);
+      step
+        ..undo()
+        ..redo();
+      expect(a.data['list'], [
+        {
+          'x': [1],
+        },
+      ]);
+    });
+
+    test('may hold what JSON does not know', () {
+      final date = DateTime(2026);
+      final step =
+          UndoStep.record(
+              tree,
+              () => a.set<Object>('./#list', [date], extend: true),
+            )
+            ..undo()
+            ..redo();
+      expect(step.isEmpty, isFalse);
+      expect(a.data['list'], [date]);
+    });
   });
 
   test('merge(steps) makes one step out of several ones', () {

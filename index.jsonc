@@ -22,7 +22,7 @@
   "interfaces": {
     // "<repo-a>": "why / API"
     "uses": {
-      "gg_json": "Json, the type of the node data",
+      "gg_json": "Json, the type of the node data; deepCopyList for recorded lists",
       "gg_tree": "Tree, change listeners with old and new value",
     },
 

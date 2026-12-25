@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `gg_tree_undo` package.
-const String ggTreeUndoVersion = '1.0.0';
+const String ggTreeUndoVersion = '1.0.1';

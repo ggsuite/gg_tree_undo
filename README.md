@@ -80,6 +80,10 @@ It prints:
 
 - Only changes of the tree are recorded. What else a function does stays
 - A list or map changed in place is not reported by the tree. Set a new one
+- A list that comes back is a `List<dynamic>`, as after decoding. It can be
+  written again, but reading it as `List<int>` throws. A map literal with a
+  narrow type such as `Map<String, List<int>>` cannot take it: declare it as
+  `Map<String, dynamic>`
 - When the place a node was at is gone, the node comes back as near to it as
   possible
 

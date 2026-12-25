@@ -81,6 +81,7 @@ class UndoStep {
 
   // ...........................................................................
   /// Values in a tree are changed in place. So a change must keep copies.
+  /// A copied list has the type a decoded one has, `List<dynamic>`.
   static TreeChange<Json> _snapshot(TreeChange<Json> change) =>
       change is TreeDataChange<Json>
       ? TreeDataChange(
@@ -94,7 +95,7 @@ class UndoStep {
   // ...........................................................................
   static Object? _copy(Object? value) => switch (value) {
     Json() => value.deepCopy(),
-    List() => [for (final item in value) _copy(item)],
+    List() => deepCopyList(value, throwOnNonJsonObjects: false),
     _ => value,
   };
 
