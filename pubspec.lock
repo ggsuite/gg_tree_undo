@@ -244,10 +244,9 @@ packages:
   gg_json:
     dependency: "direct main"
     description:
-      name: gg_json
-      sha256: a6094996fcb1aa36f209060f0db1fefcd02fcd11649491763138331eb5dac253
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_json"
+      relative: true
+    source: path
     version: "4.3.0"
   gg_log:
     dependency: transitive
